@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "mcp__Claude_Preview__preview_start",
+      "PowerShell(foreach \\($u in @\\(\"https://api.uberchord.com/v3/chords?nameLike=C\", \"https://api.uberchord.com/v3/chords/C\", \"https://api.uberchord.com/\"\\)\\) { try { $r = Invoke-WebRequest -Uri $u -UseBasicParsing -TimeoutSec 15; \"$u -> $\\($r.StatusCode\\): $\\($r.Content.Substring\\(0, [Math]::Min\\(200, $r.Content.Length\\)\\)\\)\" } catch { \"$u -> ERROR $\\($_.Exception.Message\\)\" } })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://cdn.jsdelivr.net/gh/tombatossals/chords-db@master/lib/guitar.json\" -UseBasicParsing -TimeoutSec 30; \"status $\\($r.StatusCode\\), length $\\($r.Content.Length\\)\"; $json = $r.Content | ConvertFrom-Json; \"keys: $\\($json.keys -join ','\\)\"; \"suffixes \\(first 15\\): $\\(\\($json.suffixes | Select-Object -First 15\\) -join ', '\\)\"; $c = $json.chords.C | Select-Object -First 2; $c | ForEach-Object { \"$\\($_.key\\) $\\($_.suffix\\) -> frets $\\($_.positions[0].frets -join ' '\\) baseFret $\\($_.positions[0].baseFret\\)\" } } catch { \"ERROR: $\\($_.Exception.Message\\)\" })"
+    ]
+  }
+}
